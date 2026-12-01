@@ -95,7 +95,11 @@
   .lam[data-titulo="Ecuador en cifras"] :where(.card) p:not(.x-modelo):not(.k-tag){ font-size:20px !important; }
   .lam[data-titulo="Ecuador en cifras"] .x-modelo{ font-size:14.5px; }
   .lam[data-titulo="Ecuador en cifras"] .nota{ font-size:16.5px; }
-  .lam[data-titulo="Ecuador en cifras"] .card{ padding:14px 18px; }
+  .lam[data-titulo="Ecuador en cifras"] .card{ padding:16px 20px; }
+  .lam[data-titulo="Ecuador en cifras"] .fila.nota{ font-size:16.5px; }
+  .faltantes{ gap:22px; }
+  .faltantes .card{ padding:28px 28px; }
+  .faltantes :where(.card) p{ font-size:28px; line-height:1.45; }
 
   .lam[data-titulo="Gestión de riesgos"] .lead{ font-size:22px; margin-top:12px; }
   .lam[data-titulo="Gestión de riesgos"] .tabla{ font-size:20px; }
@@ -426,7 +430,14 @@
         </div>
       </div>
     </div>
-    <div class="mt3 g3" data-paso="1">
+  </div>
+</section>
+
+<!-- ============ 3c · ECUADOR: LO QUE FALTA ============ -->
+<section class="gut" data-titulo="Ecuador: lo que falta">
+  <div class="wrap">
+    <p class="tag"><span class="cap">Cap. I ·</span> 02 · Ecuador en cifras</p>
+    <div class="mt3 g3 escalona faltantes">
       <div class="card l-tenue"><p><b>Sin cifra oficial</b> de cuántas universidades han implementado la LOPDP.</p></div>
       <div class="card l-tenue"><p><b>Sin estadística pública</b> de vulneraciones notificadas por el sector educativo.</p></div>
       <div class="card l-nar"><p>Primeras sanciones (dic 2025): <b class="nar">~USD 454 500</b>. Aún ninguna contra una universidad: el riesgo existe, pero no se ha materializado.</p></div>
@@ -1062,38 +1073,38 @@ function gCobertura(){
 
 function gUniv(){
   const datos = DATOS.universidades, tot = d3.sum(datos, (d) => d.v);
-  const { g, iw } = lienzo('#g-univ', 52, { t:2, r:4, b:4, l:4 });
+  const { g, iw } = lienzo('#g-univ', 62, { t:2, r:4, b:4, l:4 });
   const x = d3.scaleLinear().domain([0, tot]).range([0, iw]);
   let acc = 0;
   datos.forEach((d, i) => {
     const x0 = x(acc); acc += d.v;
     const w = x(d.v) - 2;
-    const r = g.append('rect').attr('class', 'barra').attr('x', x0).attr('y', 6).attr('height', 34).attr('rx', 5).attr('fill', C[d.c]).attr('width', 0)
+    const r = g.append('rect').attr('class', 'barra').attr('x', x0).attr('y', 6).attr('height', 44).attr('rx', 5).attr('fill', C[d.c]).attr('width', 0)
       .on('mousemove', (ev) => muestra(ev, `${d.k}: <b>${d.v}</b> de ${tot} (${n1(100*d.v/tot,0)} %)`)).on('mouseleave', oculta);
     tr(r, 520, i * 220).attr('width', w);
-    if (i === 0) brilloBarra(g, x0, 6, w, 34, 5, i * 220 + 520);
-    texto(g, x0 + 8, 29, d.v, { c:'#FFFFFF', s:15, w:700, f:"'Space Grotesk',sans-serif" }).attr('opacity', 0).call((s) => tr(s, 250, 450 + i * 220).attr('opacity', 1))
+    if (i === 0) brilloBarra(g, x0, 6, w, 44, 5, i * 220 + 520);
+    texto(g, x0 + 10, 35, d.v, { c:'#FFFFFF', s:20, w:700, f:"'Space Grotesk',sans-serif" }).attr('opacity', 0).call((s) => tr(s, 250, 450 + i * 220).attr('opacity', 1))
       .call((s) => cuentaT(s, d.v, null, 700, 450 + i * 220));
   });
 }
 
 function gDenuncias(){
   const d = DATOS.denuncias;
-  const { g, iw, ih } = lienzo('#g-denuncias', 120, { t:20, r:110, b:22, l:4 });
+  const { g, iw, ih } = lienzo('#g-denuncias', 160, { t:26, r:150, b:28, l:4 });
   const x = d3.scaleBand().domain(d.map((v) => v.k)).range([0, Math.min(iw, 200)]).padding(.35);
   const y = d3.scaleLinear().domain([0, d3.max(d, (v) => v.v) * 1.05]).range([ih, 0]);
   d.forEach((v, i) => {
     const r = g.append('rect').attr('class', 'barra').attr('x', x(v.k)).attr('width', x.bandwidth()).attr('rx', 4).attr('fill', i ? C.nar : C.lila2).attr('y', ih).attr('height', 0);
     tr(r, 600, i * 250).attr('y', y(v.v)).attr('height', ih - y(v.v));
     if (i === 1) brilloBarra(g, x(v.k), y(v.v), x.bandwidth(), ih - y(v.v), 4, i * 250 + 600);
-    texto(g, x(v.k) + x.bandwidth()/2, y(v.v) - 6, v.v, { a:'middle', c:C.texto, s:13, w:600 }).attr('opacity',0).call((s) => tr(s, 250, 500 + i*250).attr('opacity',1))
+    texto(g, x(v.k) + x.bandwidth()/2, y(v.v) - 8, v.v, { a:'middle', c:C.texto, s:18, w:700 }).attr('opacity',0).call((s) => tr(s, 250, 500 + i*250).attr('opacity',1))
       .call((s) => cuentaT(s, v.v, null, 800, 350 + i * 250));
-    texto(g, x(v.k) + x.bandwidth()/2, ih + 16, v.k, { a:'middle', s:12.5 });
+    texto(g, x(v.k) + x.bandwidth()/2, ih + 20, v.k, { a:'middle', s:16 });
   });
   const f = d[1].v / d[0].v;
-  texto(g, Math.min(iw, 200) + 14, ih/2, `×${n1(f,1)}`, { c:C.nar, s:26, w:700, f:"'Space Grotesk',sans-serif" })
+  texto(g, Math.min(iw, 200) + 18, ih/2, `×${n1(f,1)}`, { c:C.nar, s:36, w:700, f:"'Space Grotesk',sans-serif" })
     .call((s) => cuentaT(s, f, (n) => `×${n1(n,1)}`, 1100, 600));
-  texto(g, Math.min(iw, 200) + 14, ih/2 + 18, 'en cinco meses', { s:12.5 });
+  texto(g, Math.min(iw, 200) + 18, ih/2 + 24, 'en cinco meses', { s:16 });
 }
 
 function gAntig(){
