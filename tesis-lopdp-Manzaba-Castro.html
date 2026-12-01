@@ -78,6 +78,30 @@
   .tabla tbody tr{ transition:background .15s ease; }
   .tabla tbody tr:hover td{ background:rgba(116,57,211,.06); }
 
+  /* Texto más grande en las láminas más cargadas (lectura del jurado) */
+  .lam[data-titulo="El sector más expuesto"] :where(.card) p{ font-size:20px; }
+  .lam[data-titulo="El sector más expuesto"] .k-tag{ font-size:15px; }
+  .lam[data-titulo="El sector más expuesto"] .x-modelo{ font-size:14.5px; }
+  .lam[data-titulo="El sector más expuesto"] .nota{ font-size:16.5px; }
+  .lam[data-titulo="El sector más expuesto"] .big{ font-size:54px; }
+
+  .lam[data-titulo="Ecuador en cifras"] .h2,
+  .lam[data-titulo="Gestión de riesgos"] .h2{ font-size:36px; }
+  .lam[data-titulo="Ecuador en cifras"] :where(.card) p:not(.x-modelo):not(.k-tag){ font-size:20px !important; }
+  .lam[data-titulo="Ecuador en cifras"] .x-modelo{ font-size:14.5px; }
+  .lam[data-titulo="Ecuador en cifras"] .nota{ font-size:16.5px; }
+  .lam[data-titulo="Ecuador en cifras"] .card{ padding:14px 18px; }
+
+  .lam[data-titulo="Gestión de riesgos"] .lead{ font-size:21px; margin-top:10px; }
+  .lam[data-titulo="Gestión de riesgos"] .tabla{ font-size:18.5px; }
+  .lam[data-titulo="Gestión de riesgos"] .tabla th{ font-size:14.5px; }
+  .lam[data-titulo="Gestión de riesgos"] .tabla td{ padding-top:6px; padding-bottom:6px; }
+  .lam[data-titulo="Gestión de riesgos"] .g5 p{ font-size:18.5px !important; }
+  .lam[data-titulo="Gestión de riesgos"] .g5 p.mono{ font-size:16.5px !important; }
+  .lam[data-titulo="Gestión de riesgos"] :where(.card) > p{ font-size:20px; }
+  .lam[data-titulo="Gestión de riesgos"] .k-tag{ font-size:15px; }
+  .lam[data-titulo="Gestión de riesgos"] .card{ padding:14px 18px; }
+
   .tip{ position:fixed; pointer-events:none; background:#fff; border:1px solid var(--linea); border-radius:9px; padding:9px 12px; font-size:14px; line-height:1.45; color:var(--texto); opacity:0; transition:opacity .12s ease; white-space:nowrap; z-index:40; box-shadow:0 8px 24px rgba(45,26,78,.18); }
   .holder{ position:relative; }
   svg text, svg tspan{ font-family:var(--font-main); }
