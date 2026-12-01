@@ -210,16 +210,16 @@
   .salta{ animation:salta .45s var(--curva); }
   @keyframes salta{ 0%,100%{ transform:scale(1); } 45%{ transform:scale(1.08); } }
 
-  @media (prefers-reduced-motion:reduce){
-    .cover::before{ animation:none !important; }
-    .deck .entra, .deck [data-paso]{ transform:none !important; transition:none !important; }
-    .deck .lam, .deck .lam.activa{ transition:none !important; }
-    .lam .crece, .lam .sube, .lam .aparece, .brillo{ animation:none !important; }
-    .m-barra i, .m-ayuda{ transition:none; }
-    .pulso, .part, .b-brillo, .viajero{ display:none !important; }
-    .onda, .late, .turno, .etapa, .flujo, .salta{ animation:none !important; }
-    .arbol [data-paso] line{ stroke-dashoffset:0 !important; transition:none !important; }
-  }
+  /* Modo sin animaciones: se activa y desactiva con la tecla M (clase .rm en <html>).
+     Las animaciones corren siempre por defecto, aunque el sistema pida movimiento reducido. */
+  .rm .cover::before{ animation:none !important; }
+  .rm.deck .entra, .rm.deck [data-paso]{ transform:none !important; transition:none !important; }
+  .rm.deck .lam, .rm.deck .lam.activa{ transition:none !important; }
+  .rm .lam .crece, .rm .lam .sube, .rm .lam .aparece, .rm .brillo{ animation:none !important; }
+  .rm .m-barra i, .rm .m-ayuda{ transition:none; }
+  .rm .pulso, .rm .part, .rm .b-brillo, .rm .viajero{ display:none !important; }
+  .rm .onda, .rm .late, .rm .turno, .rm .etapa, .rm .flujo, .rm .salta{ animation:none !important; }
+  .rm .arbol [data-paso] line{ stroke-dashoffset:0 !important; transition:none !important; }
   @media (max-width:900px){ .g4,.g5,.g6{ grid-template-columns:repeat(2,minmax(0,1fr)); } .split,.split-i,.portada{ grid-template-columns:1fr; } }
 </style>
 </head>
@@ -873,7 +873,10 @@ const DATOS = {
 const C = { lila:'#4A2D7A', lila2:'#8B6BD6', nar:'#E87722', nar2:'#F5A623', mut:'#5B5470', tenue:'#8A849A', linea:'#E3DCEC', texto:'#2D1A4E', fondo:'#FFFFFF', amb:'#E8C547', bien:'#15803D', oscuro:'#F1EDF6' };
 const $ = (id) => document.getElementById(id);
 const n1 = (v, d=1) => Number(v).toLocaleString('es-EC',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/\./g,' ');
-const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Animaciones activas por defecto en cualquier equipo; la tecla M las apaga o enciende (se recuerda en este navegador).
+const CLAVE_RM = 'tesis-lopdp-sin-animacion';
+const RM = (() => { try { return localStorage.getItem(CLAVE_RM) === '1'; } catch (e) { return false; } })();
+if (RM) document.documentElement.classList.add('rm');
 let A = false;      // ¿animar el dibujo actual?
 const tr = (s, dur, del) => s.transition().duration(A ? dur : 0).delay(A ? (del || 0) + 180 : 0);
 const tip = $('tip');
@@ -1504,6 +1507,15 @@ const DECK = (() => {
       case 'f': case 'F': if (document.fullscreenElement) document.exitFullscreen(); else if (html.requestFullscreen) html.requestFullscreen().catch(() => {}); break;
       case 'g': case 'G': abreMapa(); break;
       case 't': case 'T': reloj_(); break;
+      case 'm': case 'M': {
+        // alterna animaciones y recarga en la misma lámina
+        try {
+          if (RM) localStorage.removeItem(CLAVE_RM); else localStorage.setItem(CLAVE_RM, '1');
+          sessionStorage.setItem(CLAVE_RM + '-aviso', RM ? 'Animaciones activadas' : 'Animaciones desactivadas');
+        } catch (err) {}
+        location.reload();
+        break;
+      }
       case 'r': case 'R': t0 = Date.now(); reloj.textContent = '00:00'; aviso('Cronómetro reiniciado'); break;
       case 'o': case 'O': {
         CORTO = !CORTO;
@@ -1526,6 +1538,11 @@ const DECK = (() => {
   }, { passive:true });
   let tq;
   addEventListener('mousemove', () => { document.body.classList.remove('quieto'); clearTimeout(tq); tq = setTimeout(() => document.body.classList.add('quieto'), 2500); }, { passive:true });
+
+  try {
+    const msg = sessionStorage.getItem(CLAVE_RM + '-aviso');
+    if (msg){ sessionStorage.removeItem(CLAVE_RM + '-aviso'); setTimeout(() => aviso(msg), 300); }
+  } catch (e) {}
 
   return { LAM, ir, sig, ant, encaja, get actual(){ return I; } };
 })();
