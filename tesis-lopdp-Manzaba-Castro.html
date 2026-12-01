@@ -94,9 +94,18 @@
   .autor{ font-size:19px; line-height:1.4; color:var(--texto); }
   .autor .nar{ font-weight:700; }
   header.cover .wrap{ max-width:1300px; }
-  .portada-baja{ display:grid; gap:26px; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:center; }
-  .portada-baja .big{ white-space:nowrap; }
-  .portada-baja .g3{ align-self:center; }
+  .portada-fila{ display:grid; gap:40px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; }
+  .portada-texto{ text-align:left; }
+  .portada-texto .lead{ font-size:21px; }
+  .portada-texto .autor{ font-size:21px; }
+  .portada-texto .nota{ font-size:16px; }
+  /* Lámina de cifras: tarjetas amplias, número grande */
+  .cifras{ gap:22px; }
+  .cifras .card{ padding:26px 26px 24px; }
+  .cifras .big{ font-size:84px; white-space:nowrap; }
+  .cifras .big .tenue{ font-size:48px !important; }
+  .cifras p.mt2{ font-size:21px; margin-top:16px; }
+  .cifras .x-modelo{ font-size:14px; }
 
   /* Ciclo de vida y árbol */
   .esq .crece{ transform-box:fill-box; transform-origin:left center; }
@@ -247,12 +256,14 @@
       <!-- Título exacto de la tesis: no se modifica -->
       <h1 class="dis h1">Metodología para el diagnóstico y gestión de riesgos en el tratamiento de datos personales académicos conforme a la LOPDP</h1>
       <p class="subtit dis">Seis leyes, <span class="nar">un mismo problema</span></p>
-      <p class="lead">Comparé cómo cinco marcos jurídicos extranjeros protegen los datos de los estudiantes para construir, <b>conforme a la LOPDP</b>, una metodología que cualquier universidad ecuatoriana pueda aplicar.</p>
-      <p class="autor mt3"><span class="nar">Ramón Alejandro Manzaba Castro</span> · Tutora: María Cristina Jiménez Hernández, MSc.</p>
-      <p class="nota mt1">Trabajo de Integración Curricular previo a la obtención del título de Ingeniero en Tecnologías de la Información</p>
     </div>
 
-    <div class="mt4 portada-baja escalona">
+    <div class="mt4 portada-fila">
+      <div class="portada-texto">
+      <p class="lead" style="margin-top:0">Comparé cómo cinco marcos jurídicos extranjeros protegen los datos de los estudiantes para construir, <b>conforme a la LOPDP</b>, una metodología que cualquier universidad ecuatoriana pueda aplicar.</p>
+      <p class="autor mt3"><span class="nar">Ramón Alejandro Manzaba Castro</span> · Tutora: María Cristina Jiménez Hernández, MSc.</p>
+      <p class="nota mt1">Trabajo de Integración Curricular previo a la obtención del título de Ingeniero en Tecnologías de la Información</p>
+      </div>
       <!-- Esquema: cinco marcos extranjeros → LOPDP → metodología -->
       <svg class="esq" id="esq-portada" viewBox="0 0 540 330" role="img"
            aria-label="Esquema: cinco marcos extranjeros (RGPD, FERPA, LGPD, Ley 1581 y Ley 21.719) envían flechas hacia la LOPDP, y de la LOPDP sale una flecha hacia la metodología.">
@@ -286,27 +297,33 @@
         <text x="475" y="185" text-anchor="middle" fill="#0F131F" font-size="12" font-family="'JetBrains Mono',monospace">gestión de riesgos</text>
         <text x="270" y="324" text-anchor="middle" fill="#3C4253" font-size="14">comparar por función · adoptar sin reformar la ley · validar con expertos</text>
       </svg>
-
-      <div class="g3">
-        <div class="card">
-          <p class="x-modelo">SIIES-SENESCYT · 2023</p>
-          <div class="dis big nar num" data-contador="841404" data-dec="0">841 404</div>
-          <p class="mt2">estudiantes matriculados en universidades y escuelas politécnicas, cuyos datos se tratan conforme a la LOPDP</p>
-        </div>
-        <div class="card">
-          <p class="x-modelo">Consulta del 16-11-2026</p>
-          <div class="dis big lila num" data-contador="64" data-dec="0">64</div>
-          <p class="mt2">universidades y escuelas politécnicas obligadas a usar metodologías de análisis y gestión de riesgos (art. 47, num. 5)</p>
-        </div>
-        <div class="card">
-          <p class="x-modelo">Diseño del análisis comparado</p>
-          <div class="dis big blanco num"><span data-contador="6" data-dec="0">6</span> <span class="tenue" style="font-size:28px">×</span> <span data-contador="13" data-dec="0">13</span></div>
-          <p class="mt2">marcos jurídicos (Ecuador y cinco extranjeros) comparados en trece dimensiones</p>
-        </div>
-      </div>
     </div>
   </div>
 </header>
+
+<!-- ============ 1b · EL SECTOR EN CIFRAS ============ -->
+<section class="gut" data-titulo="El sector en cifras">
+  <div class="wrap">
+    <p class="tag">El sector en cifras</p>
+    <div class="mt5 g3 escalona cifras">
+      <div class="card">
+        <p class="x-modelo">SIIES-SENESCYT · 2023</p>
+        <div class="dis big nar num" data-contador="841404" data-dec="0">841 404</div>
+        <p class="mt2">estudiantes matriculados en universidades y escuelas politécnicas, cuyos datos se tratan conforme a la LOPDP</p>
+      </div>
+      <div class="card">
+        <p class="x-modelo">Consulta del 16-11-2026</p>
+        <div class="dis big lila num" data-contador="64" data-dec="0">64</div>
+        <p class="mt2">universidades y escuelas politécnicas obligadas a usar metodologías de análisis y gestión de riesgos (art. 47, num. 5)</p>
+      </div>
+      <div class="card">
+        <p class="x-modelo">Diseño del análisis comparado</p>
+        <div class="dis big blanco num"><span data-contador="6" data-dec="0">6</span> <span class="tenue" style="font-size:28px">×</span> <span data-contador="13" data-dec="0">13</span></div>
+        <p class="mt2">marcos jurídicos (Ecuador y cinco extranjeros) comparados en trece dimensiones</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ 2 · CONTEXTO ============ -->
 <section class="gut" data-titulo="El sector más expuesto">
