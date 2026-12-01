@@ -85,6 +85,11 @@
   .lam[data-titulo="El sector más expuesto"] .nota{ font-size:16.5px; }
   .lam[data-titulo="El sector más expuesto"] .big{ font-size:54px; }
 
+  .incidentes{ gap:22px; }
+  .incidentes .card{ padding:24px 26px; }
+  .incidentes .k-tag{ font-size:17px; margin-bottom:10px; }
+  .incidentes :where(.card) p:not(.k-tag){ font-size:24px; line-height:1.45; }
+
   .lam[data-titulo="Ecuador en cifras"] .h2,
   .lam[data-titulo="Gestión de riesgos"] .h2{ font-size:36px; }
   .lam[data-titulo="Ecuador en cifras"] :where(.card) p:not(.x-modelo):not(.k-tag){ font-size:20px !important; }
@@ -373,8 +378,14 @@
       </div>
     </div>
     <p class="nota mt2">The State of Ransomware in Education 2024: 5 000 responsables de TI de 14 países, 600 de organizaciones educativas. Es una encuesta de un proveedor comercial: se usa solo como contexto, no para estimar probabilidades.</p>
+  </div>
+</section>
 
-    <div class="mt4 g4" data-paso="1">
+<!-- ============ 3b · INCIDENTES EN LA REGIÓN ============ -->
+<section class="gut" data-titulo="Incidentes en la región">
+  <div class="wrap">
+    <p class="tag"><span class="cap">Cap. I ·</span> 01 · Contexto</p>
+    <div class="mt3 g2 escalona incidentes">
       <div class="card l-lila"><p class="k-tag lila">Ecuador · sep 2019</p><p>Se expuso una base con datos de <b>~20 millones</b> de personas, incluidos <b>~6,7 millones de niños</b>. Aceleró la LOPDP.</p></div>
       <div class="card l-lila"><p class="k-tag lila">Colombia · mar 2023</p><p>Un <i>ransomware</i> en una universidad pública obligó a aislar sus sistemas financiero, académico y de talento humano.</p></div>
       <div class="card l-lila"><p class="k-tag lila">Chile · oct 2024</p><p>Se publicaron <b>~14 GB</b> de una universidad, con listados de estudiantes: identificación, carrera y año de ingreso.</p></div>
